@@ -35,25 +35,31 @@ def avg_price():
     query = "select avg(price) from price_history"
     d.cur.execute(query)
     data = d.cur.fetchone()
-    return float(data[0])
+    print(float(data["avg(price)"]))
+    return float(data["avg(price)"])
+avg_price()
 
 def total_product():
     query =  "Select count(distinct product_id) from price_history;"
     d.cur.execute(query)
     data = d.cur.fetchone()
+    print(data["count(distinct product_id)"])
+    return float(data["count(distinct product_id)"])
     return float(data[0])
+total_product()
 
 def highest_price():
     query = "select max(price) from price_history"
     d.cur.execute(query)
     data = d.cur.fetchone()
-    return float(data[0])
+    return float(data["max(price)"])
 
 def lowest_price():
     query = "Select min(price) from price_history"
     d.cur.execute(query)
     data = d.cur.fetchone()
-    return float(data[0])
+    return float(data["min(price)"])
+
 
 def fetch_limit(limit):
     query = "Select count(*) from price_history"
